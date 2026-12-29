@@ -1,2 +1,4 @@
 numpy>=1.24.0
 Pillow>=10.0.0
+# Optional: required only for GPU-accelerated 4D pixel extraction (`extract_blind_pixel_descriptors_gpu`)
+# torch>=2.1.0

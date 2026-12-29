@@ -28,9 +28,9 @@ python demo.py
 | BCA | 48.96 | **49.79** | **+0.83 pp** ($p_{\mathrm{ds}}=1.22\times 10^{-3}$, 151/195) | **+0.83 pp** (inherently pre-update) |
 | SCA | 47.75 | **49.46** | **+1.71 pp** ($p_{\mathrm{ds}}=4.88\times 10^{-4}$, 168/195) | **+2.55 pp** ($p_{\mathrm{ds}}=4.88\times 10^{-4}$, 174/195) |
 
-- **Compound Multi-Artifact ABR** (Down-96 + JPEG-15 + Blur-1.0, 39 suites): AUROC **0.996**, +1.14 pp TDA ($p_{\mathrm{ds}}=1.05\times 10^{-2}$), +3.13 pp PTA ($p_{\mathrm{ds}}=2.44\times 10^{-4}$, 13/13 datasets).
-- **Low-Light Noise+Blur ABR** ($\sigma=25$ + Blur-1.5, 39 suites): AUROC **0.931**, +1.37 pp TDA ($p_{\mathrm{ds}}=4.88\times 10^{-4}$), +3.92 pp PTA ($p_{\mathrm{ds}}=4.88\times 10^{-4}$).
-- **PyTorch GPU 5D Front-End (`extract_blind_pixel_descriptors_gpu`)**: **0.595 ms/img** pixel extraction + **0.036–0.044 ms/img** BW transport = **0.631–0.639 ms/img** total (**3.1×** faster than CPU NumPy, `max_diff = 4.77e-7`, **7.2%** of ViT-L/14).
+- **Compound Multi-Artifact ABR** (Down-96 + JPEG-15 + Blur-1.0, exact CLIP crop, 39 suites): AUROC **0.996**, +1.07 pp TDA ($p_{\mathrm{ds}}=1.05\times 10^{-2}$, 12/13 datasets), +3.00 pp PTA ($p_{\mathrm{ds}}=2.44\times 10^{-4}$, 13/13 datasets).
+- **Low-Light Noise+Blur ABR** ($\sigma=25$ + Blur-1.5, exact CLIP crop, 39 suites): AUROC **0.931**, +1.16 pp TDA ($p_{\mathrm{ds}}=4.88\times 10^{-4}$), +3.62 pp PTA ($p_{\mathrm{ds}}=4.88\times 10^{-4}$).
+- **PyTorch GPU 4D Pixel Extractor (`extract_blind_pixel_descriptors_gpu`, optional `torch`)**: **0.595 ms/img** pixel extraction (`max_diff = 4.77e-7` across 32 synthetic images); combined with separately profiled CPU transport (**0.036–0.044 ms/img**), estimated hybrid component cost is **0.631–0.639 ms/img** ($\approx$**3.1×** faster than CPU NumPy, **7.2%** of ViT-L/14, excluding host–device transfers).
 
 ## Repository Structure
 
