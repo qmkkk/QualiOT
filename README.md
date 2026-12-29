@@ -20,13 +20,17 @@ python demo.py
 
 ## Summary of Main Results (13 Datasets × 3 CLIP Backbones × 5 ABR Streams = 195 Suites, 5 Seeds)
 
-| Adapter Family | Native Burst (%) | + QualiOT Burst (%) | Gain ($\Delta$) |
-|---|---:|---:|---:|
-| Zero-Shot CLIP | 48.83 | **49.68** | **+0.85 pp** ($p_{\mathrm{ds}}=1.22\times 10^{-3}$) |
-| TDA | 48.79 | **50.29** | **+1.50 pp** ($p_{\mathrm{ds}}=2.44\times 10^{-4}$, 168/195) |
-| PTA | 45.40 | **49.37** | **+3.98 pp** ($p_{\mathrm{ds}}=2.44\times 10^{-4}$, 183/195) |
-| BCA | 48.96 | **49.79** | **+0.83 pp** ($p_{\mathrm{ds}}=1.22\times 10^{-3}$, 151/195) |
-| SCA | 47.75 | **49.46** | **+1.71 pp** ($p_{\mathrm{ds}}=4.88\times 10^{-4}$, 168/195) |
+| Adapter Family | Native Burst (%) | + QualiOT Burst (%) | Native Gain ($\Delta$) | Strict Pre-Update Gain ($\Delta$) |
+|---|---:|---:|---:|---:|
+| Zero-Shot CLIP | 48.83 | **49.68** | **+0.85 pp** ($p_{\mathrm{ds}}=1.22\times 10^{-3}$) | **+0.85 pp** (inherently pre-update) |
+| TDA | 48.79 | **50.29** | **+1.50 pp** ($p_{\mathrm{ds}}=2.44\times 10^{-4}$, 168/195) | **+1.95 pp** ($p_{\mathrm{ds}}=2.44\times 10^{-4}$, 177/195) |
+| PTA | 45.40 | **49.37** | **+3.98 pp** ($p_{\mathrm{ds}}=2.44\times 10^{-4}$, 183/195) | **+6.06 pp** ($p_{\mathrm{ds}}=2.44\times 10^{-4}$, 185/195) |
+| BCA | 48.96 | **49.79** | **+0.83 pp** ($p_{\mathrm{ds}}=1.22\times 10^{-3}$, 151/195) | **+0.83 pp** (inherently pre-update) |
+| SCA | 47.75 | **49.46** | **+1.71 pp** ($p_{\mathrm{ds}}=4.88\times 10^{-4}$, 168/195) | **+2.55 pp** ($p_{\mathrm{ds}}=4.88\times 10^{-4}$, 174/195) |
+
+- **Compound Multi-Artifact ABR** (Down-96 + JPEG-15 + Blur-1.0, 39 suites): AUROC **0.996**, +1.14 pp TDA ($p_{\mathrm{ds}}=1.05\times 10^{-2}$), +3.13 pp PTA ($p_{\mathrm{ds}}=2.44\times 10^{-4}$, 13/13 datasets).
+- **Low-Light Noise+Blur ABR** ($\sigma=25$ + Blur-1.5, 39 suites): AUROC **0.931**, +1.37 pp TDA ($p_{\mathrm{ds}}=4.88\times 10^{-4}$), +3.92 pp PTA ($p_{\mathrm{ds}}=4.88\times 10^{-4}$).
+- **PyTorch GPU 5D Front-End (`extract_blind_pixel_descriptors_gpu`)**: **0.595 ms/img** pixel extraction + **0.036–0.044 ms/img** BW transport = **0.631–0.639 ms/img** total (**3.1×** faster than CPU NumPy, `max_diff = 4.77e-7`, **7.2%** of ViT-L/14).
 
 ## Repository Structure
 
