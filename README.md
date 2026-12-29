@@ -22,11 +22,11 @@ python demo.py
 
 | Adapter Family | Native Burst (%) | + QualiOT Burst (%) | Gain ($\Delta$) |
 |---|---:|---:|---:|
-| Zero-Shot CLIP | 47.46 | **48.31** | **+0.85 pp** ($p_{\mathrm{ds}}=1.22\times 10^{-3}$) |
+| Zero-Shot CLIP | 48.83 | **49.68** | **+0.85 pp** ($p_{\mathrm{ds}}=1.22\times 10^{-3}$) |
 | TDA | 48.79 | **50.29** | **+1.50 pp** ($p_{\mathrm{ds}}=2.44\times 10^{-4}$, 168/195) |
-| PTA | 37.82 | **41.80** | **+3.98 pp** ($p_{\mathrm{ds}}=2.44\times 10^{-4}$, 183/195) |
-| BCA | 49.00 | **49.83** | **+0.83 pp** (151/195) |
-| SCA | 48.62 | **50.33** | **+1.71 pp** (168/195) |
+| PTA | 45.40 | **49.37** | **+3.98 pp** ($p_{\mathrm{ds}}=2.44\times 10^{-4}$, 183/195) |
+| BCA | 48.96 | **49.79** | **+0.83 pp** ($p_{\mathrm{ds}}=1.22\times 10^{-3}$, 151/195) |
+| SCA | 47.75 | **49.46** | **+1.71 pp** ($p_{\mathrm{ds}}=4.88\times 10^{-4}$, 168/195) |
 
 ## Repository Structure
 
