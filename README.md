@@ -4,7 +4,7 @@ Official core implementation of **QualiOT**, a zero-extra-encode ($1.00\times$ C
 
 ## Key Algorithmic Components
 
-1. **5D Zero-Metadata Blind Quality Descriptor** (`extract_blind_pixel_descriptors`, `make_5d_descriptor`): Extracts four no-reference pixel cues ($8\times 8$ block-seam ratio, luminance Laplacian energy, 2D-FFT HF/LF ratio, mean gradient) plus log normalized zero-shot entropy—requiring zero codec headers or bitrate metadata.
+1. **5D Zero-Metadata Blind Quality Descriptor** (`extract_blind_pixel_descriptors`, `make_5d_descriptor`): Extracts four no-reference pixel cues ($8\times 8$ block-seam ratio, luminance Laplacian energy, 2D-FFT HF/LF ratio, mean gradient) plus log CLIP pre-$\ell_2$ feature norm—requiring zero codec headers or bitrate metadata.
 2. **Clean-Anchored Causal Exponential Quality Gate** (`QualiOTTransport.rho`): Calibrates $(\boldsymbol{\mu}_r, \boldsymbol{\sigma}_r, q_{\mathrm{thr}}, q_{\mathrm{scale}})$ on the initial 32-frame prefix and maps standardized quality deviations to $\rho_t = 1 - \exp(-1.5\,u_t) \in [0,1)$.
 3. **Quality-Kernel Conditional Moment Estimation** (`QualiOTTransport.transport`): Maintains a metadata-free unlabeled ring buffer ($M=256$) and applies Gaussian quality-kernel weights ($\sigma_r=2.5, \kappa_q=8.0$) to automatically separate blocking codecs (JPEG/WebP) from smoothing degradations (downsampling/blur).
 4. **Closed-Form $O(d)$ Spherical Bures–Wasserstein Cone Re-Inflation** (`QualiOTTransport.transport`): Reverses codec-induced angular cone contraction on $\mathbb{S}^{d-1}$ via closed-form double-shrunk ambient BW scaling ($s_t' \in [0.85, 1.35]$) and unit-sphere re-projection at strictly $1.00\times$ CLIP encoder calls.

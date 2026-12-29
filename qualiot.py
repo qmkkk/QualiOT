@@ -4,7 +4,7 @@ Adaptive-Bitrate Vision-Language Streams.
 
 Core self-contained NumPy / Pillow / PyTorch implementation of:
   - 5D zero-metadata blind quality descriptor (8x8 seam ratio, Laplacian energy,
-    2D-FFT HF/LF ratio, mean gradient, and log cosine-margin entropy).
+    2D-FFT HF/LF ratio, mean gradient, and log CLIP pre-l2 feature norm).
   - Clean-anchored causal exponential quality gate rho_t = 1 - exp(-1.5 * u_t).
   - Quality-kernel conditional moment estimation over a metadata-free unlabeled
     ring buffer (M=256, sigma_r=2.5, kappa_q=8.0).
@@ -69,15 +69,10 @@ def extract_blind_pixel_descriptors(img: Image.Image) -> np.ndarray:
     return np.array([seam, lap_e, fft_hf, grad], dtype=np.float32)
 
 
-def make_5d_descriptor(pixel_4d: np.ndarray, zero_shot_logits: np.ndarray) -> np.ndarray:
-    """Append 5th descriptor log(H_t / log(C) + 1e-4) from zero-shot CLIP logits."""
-    z = np.asarray(zero_shot_logits, dtype=np.float64)
-    z = z - np.max(z)
-    p = np.exp(z)
-    p /= np.sum(p)
-    ent = float(-np.sum(p * np.log(p + 1e-12)))
-    h_norm = ent / math.log(max(len(z), 2))
-    d5 = float(math.log(h_norm + 1e-4))
+def make_5d_descriptor(pixel_4d: np.ndarray, pre_l2_feature: np.ndarray) -> np.ndarray:
+    """Append 5th descriptor log(||f_t||_2 + 1e-6) from CLIP pre-l2 visual feature."""
+    nrm = float(np.linalg.norm(np.asarray(pre_l2_feature, dtype=np.float64)))
+    d5 = float(math.log(nrm + 1e-6))
     return np.concatenate([np.asarray(pixel_4d, dtype=np.float32), np.array([d5], dtype=np.float32)])
 
 
